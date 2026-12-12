@@ -31,7 +31,7 @@ export default async function run(page, ui) {
   }
 
   await page.locator('.door--current').click();
-  await page.waitForSelector('app-task-dialog');
+  await page.waitForSelector('.task', { state: 'visible' });
   result.question = await page.locator('.task__question').innerText();
 
   // Wrong answer first: feedback appears, no reward yet.
