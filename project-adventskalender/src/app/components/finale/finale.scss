@@ -6,10 +6,13 @@
   position: fixed;
   inset: 0;
   z-index: 70;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  padding: 2rem 1.25rem;
   color: var(--cream);
   background:
     radial-gradient(circle at 50% 18%, rgba(243, 223, 174, 0.22) 0%, transparent 55%),
@@ -21,6 +24,7 @@
 .finale__sky {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -45,11 +49,11 @@
 }
 
 .finale__tree {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(520px, 92vw);
-  transform: translateX(-50%);
+  position: relative;
+  z-index: 1;
+  height: min(38vh, 300px);
+  width: auto;
+  flex: 0 0 auto;
   filter: drop-shadow(0 0 28px rgba(243, 223, 174, 0.18));
 }
 
@@ -104,7 +108,6 @@
   position: relative;
   z-index: 1;
   max-width: 34rem;
-  margin-bottom: min(38vh, 320px);
   text-align: center;
   text-shadow: 0 2px 24px rgba(4, 12, 8, 0.9);
 }
@@ -217,7 +220,11 @@
 }
 
 @media (max-width: 560px) {
-  .finale__content {
-    margin-bottom: 44vh;
+  .finale {
+    padding: 1.5rem 1rem;
+  }
+
+  .finale__tree {
+    height: min(32vh, 240px);
   }
 }
