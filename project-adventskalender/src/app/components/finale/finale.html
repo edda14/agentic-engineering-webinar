@@ -1,0 +1,62 @@
+<div class="finale" role="dialog" aria-modal="true" aria-labelledby="finale-title">
+  <div class="finale__sky" aria-hidden="true">
+    @for (star of stars; track $index) {
+      <span
+        class="finale__star"
+        [style.left.%]="star.left"
+        [style.top.%]="star.top"
+        [style.animation-delay.s]="star.delay"
+        [style.width.px]="star.size"
+        [style.height.px]="star.size"
+      ></span>
+    }
+
+    @for (bauble of baubles; track $index) {
+      <span
+        class="finale__bauble"
+        [style.left.%]="bauble.left"
+        [style.animation-delay.s]="bauble.delay"
+        [style.animation-duration.s]="bauble.duration"
+        [style.background]="bauble.color"
+        [style.width.px]="bauble.size"
+        [style.height.px]="bauble.size"
+      ></span>
+    }
+  </div>
+
+  <div class="finale__content">
+    <p class="finale__eyebrow">Alle 24 Türchen geöffnet</p>
+    <h2 id="finale-title" class="finale__title">Frohe Weihnachten!</h2>
+    <p class="finale__text">
+      Du hast den ganzen Kalender durchgespielt. Möge dein Fest voller Licht,
+      Wärme und guter Gesellschaft sein.
+    </p>
+    <button type="button" class="finale__close" (click)="close()" autofocus>
+      Zurück zum Kalender
+    </button>
+  </div>
+
+  <svg class="finale__tree" viewBox="0 0 320 340" aria-hidden="true">
+    <circle class="finale__halo" cx="160" cy="70" r="58" />
+    <path class="finale__star-shape" d="M160 24l9 28 30 1-24 18 9 29-24-18-24 18 9-29-24-18 30-1z" />
+    <path class="finale__layer" d="M160 96 L232 196 H88 Z" />
+    <path class="finale__layer" d="M160 138 L246 250 H74 Z" />
+    <path class="finale__layer" d="M160 180 L262 306 H58 Z" />
+    <rect class="finale__trunk" x="150" y="306" width="20" height="28" rx="4" />
+    <g class="finale__lights">
+      <circle cx="128" cy="196" r="4" />
+      <circle cx="192" cy="200" r="4" />
+      <circle cx="108" cy="246" r="4" />
+      <circle cx="212" cy="248" r="4" />
+      <circle cx="140" cy="278" r="4" />
+      <circle cx="186" cy="276" r="4" />
+      <circle cx="160" cy="232" r="4" />
+    </g>
+    <g class="finale__ornaments">
+      <circle cx="160" cy="150" r="7" fill="#a4505a" />
+      <circle cx="118" cy="212" r="6" fill="#d6b478" />
+      <circle cx="202" cy="214" r="6" fill="#f3dfae" />
+      <circle cx="160" cy="260" r="7" fill="#4f7a4a" />
+    </g>
+  </svg>
+</div>

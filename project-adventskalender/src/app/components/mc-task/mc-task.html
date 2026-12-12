@@ -1,0 +1,20 @@
+<div class="options" role="group" aria-labelledby="task-title">
+  @for (option of question().options; track $index) {
+    <button
+      type="button"
+      class="option"
+      [class.option--wrong]="wrong() && selected() === $index"
+      [attr.aria-pressed]="selected() === $index"
+      (click)="choose($index)"
+    >
+      <span class="option__letter" aria-hidden="true">{{ letters[$index] }}</span>
+      <span class="option__text">{{ option }}</span>
+    </button>
+  }
+</div>
+
+<p class="feedback" aria-live="polite">
+  @if (wrong()) {
+    Das war es noch nicht. Versuch es noch einmal!
+  }
+</p>

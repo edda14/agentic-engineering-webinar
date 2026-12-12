@@ -1,0 +1,20 @@
+<form class="text-task" (submit)="onSubmit($event)">
+  <label class="text-task__label" for="text-answer">Deine Antwort</label>
+  <div class="text-task__row">
+    <input
+      id="text-answer"
+      type="text"
+      class="text-task__input"
+      autocomplete="off"
+      [value]="value()"
+      aria-describedby="text-feedback"
+      (input)="onInput($event)"
+    />
+    <button type="submit" class="text-task__submit">Prüfen</button>
+  </div>
+  <p id="text-feedback" class="text-task__feedback" aria-live="polite">
+    @if (wrong()) {
+      Das war es noch nicht. Tippe die Antwort noch einmal ein.
+    }
+  </p>
+</form>

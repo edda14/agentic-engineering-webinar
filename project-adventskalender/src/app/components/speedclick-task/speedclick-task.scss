@@ -1,0 +1,75 @@
+.speedclick {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.speedclick__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #8a6a34;
+}
+
+.speedclick__timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.speedclick__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.speedclick__item {
+  padding: 1rem 0.75rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(27, 43, 34, 0.16);
+  border-radius: 0.7rem;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: #fff;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+}
+
+.speedclick__item--done {
+  color: #3f6b3d;
+  background: rgba(79, 122, 74, 0.16);
+  border-color: rgba(79, 122, 74, 0.6);
+}
+
+.speedclick__message {
+  min-height: 1.4rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--berry);
+}
+
+.speedclick__retry {
+  justify-self: start;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  color: var(--cream);
+  background: var(--berry);
+  border: 1px solid rgba(214, 180, 120, 0.5);
+  border-radius: 0.6rem;
+
+  &:hover {
+    background: #8e3540;
+  }
+}

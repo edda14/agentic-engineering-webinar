@@ -1,0 +1,72 @@
+.options {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-size: 0.98rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(27, 43, 34, 0.14);
+  border-radius: 0.7rem;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+
+  &:hover {
+    border-color: var(--gold);
+    background: #fff;
+    transform: translateX(2px);
+  }
+}
+
+.option__letter {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.8rem;
+  height: 1.8rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: #8a6a34;
+  border: 1px solid rgba(138, 106, 52, 0.45);
+  border-radius: 50%;
+}
+
+.option--wrong {
+  border-color: rgba(164, 80, 90, 0.8);
+  background: rgba(164, 80, 90, 0.1);
+  animation: shake 260ms ease-in-out;
+}
+
+.feedback {
+  min-height: 1.4rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: var(--berry);
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option--wrong {
+    animation: none;
+  }
+}

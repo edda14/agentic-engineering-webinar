@@ -1,5 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 
+import { DATE_LOCK_ENABLED, isCalendarOpen, isDayReachable } from '../lib/date-lock';
+
 const STORAGE_KEY = 'advent-calendar-state-v1';
 const TOTAL_DAYS = 24;
 
@@ -19,27 +21,31 @@ export interface Door {
 interface SavedState {
   slotDays: number[];
   solvedDays: number[];
+  finaleSeen?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
 export class GameStateService {
   private readonly slotDays = signal<number[]>([]);
   private readonly solvedDays = signal<ReadonlySet<number>>(new Set());
+  private readonly finaleSeen = signal(false);
 
   constructor() {
     const state = this.restoreOrCreate();
     this.slotDays.set(state.slotDays);
     this.solvedDays.set(new Set(state.solvedDays));
+    this.finaleSeen.set(state.finaleSeen ?? false);
   }
 
   readonly doors = computed<Door[]>(() => {
     const solved = this.solvedDays();
+    const current = this.currentDay();
     return this.slotDays().map((day, slotIndex) => ({
       day,
       slotIndex,
       solved: solved.has(day),
-      unlocked: day === 1 || solved.has(day - 1),
-      current: day === this.firstUnsolvedDay(),
+      unlocked: this.isDayUnlocked(day, solved),
+      current: day === current,
       wide: WIDE_SLOTS.has(slotIndex),
       large: slotIndex === 0,
     }));
@@ -47,7 +53,26 @@ export class GameStateService {
 
   readonly solvedCount = computed(() => this.solvedDays().size);
   readonly allSolved = computed(() => this.solvedDays().size === TOTAL_DAYS);
-  readonly currentDay = computed(() => this.firstUnsolvedDay());
+  readonly currentDay = computed(() => {
+    const solved = this.solvedDays();
+    for (let day = 1; day <= TOTAL_DAYS; day++) {
+      if (!solved.has(day) && this.isDayUnlocked(day, solved)) {
+        return day;
+      }
+    }
+    return null;
+  });
+
+  /** With the date lock on, December has not started yet (or is over). */
+  readonly calendarClosed = computed(
+    () => DATE_LOCK_ENABLED && !isCalendarOpen(new Date()),
+  );
+
+  /** Whether a task dialog is open, so the finale waits until it is closed. */
+  readonly dialogOpen = signal(false);
+
+  /** Whether the finale overlay still needs to be shown. */
+  readonly showFinale = computed(() => this.allSolved() && !this.finaleSeen());
 
   isSolved(day: number): boolean {
     return this.solvedDays().has(day);
@@ -60,20 +85,21 @@ export class GameStateService {
     this.persist();
   }
 
-  /** Clears progress but keeps the shuffled layout chosen at the first start. */
-  reset(): void {
-    this.solvedDays.set(new Set());
+  markFinaleSeen(): void {
+    this.finaleSeen.set(true);
     this.persist();
   }
 
-  private firstUnsolvedDay(): number | null {
-    const solved = this.solvedDays();
-    for (let day = 1; day <= TOTAL_DAYS; day++) {
-      if (!solved.has(day)) {
-        return day;
-      }
-    }
-    return null;
+  /** Clears progress but keeps the shuffled layout chosen at the first start. */
+  reset(): void {
+    this.solvedDays.set(new Set());
+    this.finaleSeen.set(false);
+    this.persist();
+  }
+
+  private isDayUnlocked(day: number, solved: ReadonlySet<number>): boolean {
+    const sequential = day === 1 || solved.has(day - 1);
+    return sequential && isDayReachable(day);
   }
 
   private restoreOrCreate(): SavedState {
@@ -110,7 +136,11 @@ export class GameStateService {
   }
 
   private persist(): void {
-    this.write({ slotDays: this.slotDays(), solvedDays: [...this.solvedDays()] });
+    this.write({
+      slotDays: this.slotDays(),
+      solvedDays: [...this.solvedDays()],
+      finaleSeen: this.finaleSeen(),
+    });
   }
 
   private write(state: SavedState): void {

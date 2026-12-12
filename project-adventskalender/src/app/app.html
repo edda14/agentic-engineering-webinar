@@ -24,14 +24,51 @@
       <span class="app__progress-fill" [style.width.%]="(game.solvedCount() / 24) * 100"></span>
     </div>
 
-    <button
-      type="button"
-      class="app__reset"
-      [disabled]="game.solvedCount() === 0"
-      (click)="confirmReset.set(true)"
-    >
-      Fortschritt zurücksetzen
-    </button>
+    <div class="app__controls">
+      <button
+        type="button"
+        class="app__music"
+        [attr.aria-pressed]="music.playing()"
+        (click)="music.toggle()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          @if (music.playing()) {
+            <path
+              d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          } @else {
+            <path
+              d="M16 9.5l5 5M21 9.5l-5 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          }
+        </svg>
+        <span>{{ music.playing() ? 'Musik aus' : 'Musik an' }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="app__reset"
+        [disabled]="game.solvedCount() === 0"
+        (click)="confirmReset.set(true)"
+      >
+        Fortschritt zurücksetzen
+      </button>
+    </div>
   </header>
 
   <main class="app__main">
@@ -63,4 +100,8 @@
       </div>
     </div>
   </div>
+}
+
+@if (game.showFinale() && !game.dialogOpen()) {
+  <app-finale />
 }
