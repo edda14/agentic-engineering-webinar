@@ -1,0 +1,216 @@
+{
+  "questions": [
+    {
+      "day": 1,
+      "type": "mc",
+      "question": "Unter welcher Pflanze küsst man sich traditionell?",
+      "options": ["Tanne", "Mistelzweig", "Stechpalme", "Efeu"],
+      "correctIndex": 1,
+      "reward": "Ein Kuss unter dem Mistelzweig – Türchen 1 ist geöffnet!"
+    },
+    {
+      "day": 2,
+      "type": "mc",
+      "question": "An welchem Datum wird Heiligabend gefeiert?",
+      "options": ["23. Dezember", "24. Dezember", "25. Dezember", "31. Dezember"],
+      "correctIndex": 1,
+      "reward": "Der 24. ist der Abend der Bescherung. Schön, dass du da bist!"
+    },
+    {
+      "day": 3,
+      "type": "mc",
+      "question": "Wie viele Kerzen hat ein klassischer Adventskranz?",
+      "options": ["Zwei", "Drei", "Vier", "Fünf"],
+      "correctIndex": 2,
+      "reward": "Vier Kerzen, vier Sonntage – und ein warmes Licht für dich."
+    },
+    {
+      "day": 4,
+      "type": "mc",
+      "question": "Wer komponierte die Melodie von „Stille Nacht, heilige Nacht“?",
+      "options": [
+        "Joseph Mohr",
+        "Franz Xaver Gruber",
+        "Johann Sebastian Bach",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "correctIndex": 1,
+      "reward": "Franz Xaver Gruber – und du hast den Takt getroffen!"
+    },
+    {
+      "day": 5,
+      "type": "mc",
+      "question": "Was bedeutet das Wort „Advent“?",
+      "options": ["Ankunft", "Abschied", "Ernte", "Wintersonne"],
+      "correctIndex": 0,
+      "reward": "Advent heißt Ankunft. Ein kleines Türchen ist angekommen."
+    },
+    {
+      "day": 6,
+      "type": "mc",
+      "question": "Welches Gewürz gibt dem Lebkuchen seinen typischen Geschmack?",
+      "options": ["Kümmel", "Kurkuma", "Zimt", "Koriander"],
+      "correctIndex": 2,
+      "reward": "Zimt und Zucker – der Duft von Weihnachten liegt in der Luft."
+    },
+    {
+      "day": 7,
+      "type": "mc",
+      "question": "Wie heißt das Rentier mit der roten Nase?",
+      "options": ["Bruno", "Rudolph", "Nils", "Rolf"],
+      "correctIndex": 1,
+      "reward": "Rudolph leuchtet dir den Weg – Türchen 7 strahlt mit."
+    },
+    {
+      "day": 8,
+      "type": "mc",
+      "question": "Welche Baumart ist der klassische Weihnachtsbaum?",
+      "options": ["Birke", "Eiche", "Nordmanntanne", "Ahorn"],
+      "correctIndex": 2,
+      "reward": "Eine Nordmanntanne mit dichten Zweigen – festlich geschmückt!"
+    },
+    {
+      "day": 9,
+      "type": "mc",
+      "question": "In welchem Land begann die Tradition des geschmückten Weihnachtsbaums?",
+      "options": ["Norwegen", "Deutschland", "Italien", "Spanien"],
+      "correctIndex": 1,
+      "reward": "Deutschland brachte den Baum ins Wohnzimmer – Prost auf den Brauch!"
+    },
+    {
+      "day": 10,
+      "type": "mc",
+      "question": "Was wird traditionell am 6. Dezember gefeiert?",
+      "options": ["Heiligabend", "Nikolaustag", "Silvester", "Dreikönigstag"],
+      "correctIndex": 1,
+      "reward": "Der Nikolaus hat etwas in deinen Stiefel gelegt. Guck nach!"
+    },
+    {
+      "day": 11,
+      "type": "mc",
+      "question": "Wie heißen die halbmondförmigen Plätzchen mit Vanillezucker?",
+      "options": ["Vanillekipferl", "Linzer Augen", "Spritzgebäck", "Zimtsterne"],
+      "correctIndex": 0,
+      "reward": "Ein frisches Vanillekipferl – noch warm und zart."
+    },
+    {
+      "day": 12,
+      "type": "mc",
+      "question": "Welcher Film handelt von einem Jungen, der versehentlich allein zu Hause zurückbleibt?",
+      "options": [
+        "Der Grinch",
+        "Kevin – Allein zu Haus",
+        "Drei Nüsse für Aschenbrödel",
+        "Tatsächlich … Liebe"
+      ],
+      "correctIndex": 1,
+      "reward": "Kevin hat es geschafft – und du auch. Filmabend gefällig?"
+    },
+    {
+      "day": 13,
+      "type": "mc",
+      "question": "Wie viele Weihnachtsgeister besuchen Ebenezer Scrooge?",
+      "options": ["Einen", "Zwei", "Drei", "Vier"],
+      "correctIndex": 2,
+      "reward": "Drei Geister, drei Lektionen – jetzt leuchtet Türchen 13."
+    },
+    {
+      "day": 14,
+      "type": "mc",
+      "question": "Womit bringt der Weihnachtsmann traditionell die Geschenke?",
+      "options": ["Kutsche", "Schiff", "Fahrrad", "Schlitten"],
+      "correctIndex": 3,
+      "reward": "Der Schlitten saust weiter – nur noch zehn Türchen bis zum Fest."
+    },
+    {
+      "day": 15,
+      "type": "mc",
+      "question": "Welche Farbe hat der traditionelle Mantel des Weihnachtsmanns?",
+      "options": ["Blau", "Grün", "Rot", "Braun"],
+      "correctIndex": 2,
+      "reward": "Rot wie die Glut im Kamin – Türchen 15 ist deins."
+    },
+    {
+      "day": 16,
+      "type": "mc",
+      "question": "Was ist ein Christstollen?",
+      "options": ["Ein Braten", "Ein Früchtekuchen", "Ein Getränk", "Ein Kranz"],
+      "correctIndex": 1,
+      "reward": "Ein Stück Stollen mit Puderzucker – Weihnachten auf der Zunge."
+    },
+    {
+      "day": 17,
+      "type": "mc",
+      "question": "Welches Weihnachtslied besingt einen Baum mit grünen Blättern im Winter?",
+      "options": [
+        "O Tannenbaum",
+        "Stille Nacht",
+        "Alle Jahre wieder",
+        "Lasst uns froh und munter sein"
+      ],
+      "correctIndex": 0,
+      "reward": "„O Tannenbaum“ – wie grün sind deine Blätter. Schön gesungen!"
+    },
+    {
+      "day": 18,
+      "type": "mc",
+      "question": "Wann beginnt der Advent frühestens?",
+      "options": ["Am 1. Dezember", "Am 27. November", "Am 6. Dezember", "Am 24. November"],
+      "correctIndex": 1,
+      "reward": "Der vierte Sonntag vor Weihnachten kann schon im November liegen."
+    },
+    {
+      "day": 19,
+      "type": "mc",
+      "question": "Welche Zutat gehört traditionell in den Weihnachtsstollen?",
+      "options": ["Erdbeeren", "Rosinen", "Melone", "Bananen"],
+      "correctIndex": 1,
+      "reward": "Rosinen, Zitronat, Marzipan – ein Stollen wie aus Omas Backstube."
+    },
+    {
+      "day": 20,
+      "type": "mc",
+      "question": "Was schmückt traditionell die Spitze des Weihnachtsbaums?",
+      "options": ["Ein Herz", "Eine Glocke", "Ein Stern", "Ein Mond"],
+      "correctIndex": 2,
+      "reward": "Ein Stern ganz oben – und dein Türchen ist gelöst."
+    },
+    {
+      "day": 21,
+      "type": "mc",
+      "question": "Welches Fest feiern Christen am 25. Dezember?",
+      "options": ["Ostern", "Die Taufe Jesu", "Die Geburt Jesu", "Erntedank"],
+      "correctIndex": 2,
+      "reward": "Die Geburt Jesu – der Ursprung des Weihnachtsfests."
+    },
+    {
+      "day": 22,
+      "type": "mc",
+      "question": "Wie heißt der Brauch, am 24. Dezember Geschenke zu öffnen?",
+      "options": ["Verlobung", "Erntedank", "Fastnacht", "Bescherung"],
+      "correctIndex": 3,
+      "reward": "Bescherung! Zwei Türchen trennen dich noch vom Fest."
+    },
+    {
+      "day": 23,
+      "type": "mc",
+      "question": "Welche Tiere ziehen den Schlitten des Weihnachtsmanns?",
+      "options": ["Pferde", "Hunde", "Elche", "Rentiere"],
+      "correctIndex": 3,
+      "reward": "Rentiere mit Glöckchen – nur noch ein Türchen bis zum Finale."
+    },
+    {
+      "day": 24,
+      "type": "mc",
+      "question": "Welcher Duft gehört typischerweise zur Weihnachtszeit?",
+      "options": [
+        "Lavendel und Rosmarin",
+        "Orangenschalen und Zimt",
+        "Minze und Basilikum",
+        "Zitrone und Thymian"
+      ],
+      "correctIndex": 1,
+      "reward": "Orangenschalen und Zimt – und plötzlich ist Heiligabend da."
+    }
+  ]
+}

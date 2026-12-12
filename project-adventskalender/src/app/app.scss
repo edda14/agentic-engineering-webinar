@@ -1,0 +1,200 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Foreground layer, as requested: flakes drift over the cards but never block clicks. */
+  z-index: 30;
+}
+
+.snow__flake {
+  position: absolute;
+  top: -5vh;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(247, 241, 229, 0.85);
+  box-shadow: 0 0 6px rgba(247, 241, 229, 0.55);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0.75;
+
+  &:nth-child(3n) {
+    width: 3px;
+    height: 3px;
+    opacity: 0.55;
+  }
+
+  &:nth-child(4n) {
+    width: 7px;
+    height: 7px;
+    opacity: 0.4;
+  }
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -10vh, 0);
+  }
+  to {
+    transform: translate3d(4vw, 110vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+
+.app {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.app__header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.app__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.app__title {
+  margin: 0;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  letter-spacing: 0.02em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 24px rgba(214, 180, 120, 0.25);
+}
+
+.app__subtitle {
+  margin: 0.85rem 0 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: rgba(247, 241, 229, 0.72);
+}
+
+.app__progress {
+  width: min(240px, 70vw);
+  height: 6px;
+  margin: 1.1rem auto 0;
+  overflow: hidden;
+  background: rgba(247, 241, 229, 0.14);
+  border: 1px solid rgba(214, 180, 120, 0.25);
+  border-radius: 999px;
+}
+
+.app__progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+  border-radius: inherit;
+  box-shadow: 0 0 12px rgba(243, 223, 174, 0.55);
+  transition: width 600ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.app__reset {
+  margin-top: 1.1rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: rgba(247, 241, 229, 0.7);
+  background: transparent;
+  border: 1px solid rgba(214, 180, 120, 0.35);
+  border-radius: 999px;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+
+  &:hover:not(:disabled) {
+    color: var(--gold-bright);
+    border-color: var(--gold);
+    background: rgba(214, 180, 120, 0.08);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(5, 14, 10, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.confirm {
+  width: min(420px, 100%);
+  padding: 1.75rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid rgba(214, 180, 120, 0.7);
+  border-radius: 1rem;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    font-size: 0.95rem;
+  }
+}
+
+.confirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.confirm__cancel,
+.confirm__ok {
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.confirm__cancel {
+  background: transparent;
+  border-color: rgba(27, 43, 34, 0.25);
+  color: var(--ink);
+}
+
+.confirm__ok {
+  background: var(--berry);
+  color: var(--cream);
+
+  &:hover {
+    background: #8e3540;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding-top: 2rem;
+  }
+}

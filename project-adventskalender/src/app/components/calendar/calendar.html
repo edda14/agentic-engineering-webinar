@@ -1,0 +1,25 @@
+@if (questions.loading()) {
+  <p class="status" role="status">Die Türchen werden vorbereitet …</p>
+} @else if (questions.error()) {
+  <div class="status status--error" role="alert">
+    <p>{{ questions.error() }}</p>
+    <button type="button" (click)="questions.load()">Erneut laden</button>
+  </div>
+} @else {
+  <div class="grid" role="list" aria-label="Adventskalender mit 24 Türchen">
+    @for (door of game.doors(); track door.slotIndex) {
+      <div
+        class="grid__cell"
+        [class.grid__cell--large]="door.large"
+        [class.grid__cell--wide]="door.wide"
+        role="listitem"
+      >
+        <app-door [door]="door" (open)="openDoor($event)" />
+      </div>
+    }
+  </div>
+}
+
+@if (activeQuestion(); as question) {
+  <app-task-dialog [question]="question" (closed)="closeDialog()" />
+}
