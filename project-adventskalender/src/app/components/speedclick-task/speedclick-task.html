@@ -1,0 +1,32 @@
+<div class="speedclick">
+  <div class="speedclick__meta">
+    <span class="speedclick__timer" role="timer" [attr.aria-label]="'Verbleibende Zeit: ' + remaining() + ' Sekunden'">
+      {{ remaining() }} s
+    </span>
+    <span class="speedclick__progress">
+      {{ clicked().length }} / {{ question().items.length }}
+    </span>
+  </div>
+
+  <div class="speedclick__grid">
+    @for (item of displayItems(); track item) {
+      <button
+        type="button"
+        class="speedclick__item"
+        [class.speedclick__item--done]="isDone(item)"
+        [disabled]="expired()"
+        (click)="pick(item)"
+      >
+        {{ item }}
+      </button>
+    }
+  </div>
+
+  <p class="speedclick__message" aria-live="polite">{{ message() }}</p>
+
+  @if (expired()) {
+    <button type="button" class="speedclick__retry" (click)="start()">
+      Noch einmal versuchen
+    </button>
+  }
+</div>

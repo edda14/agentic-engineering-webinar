@@ -9,14 +9,23 @@ import {
   signal,
 } from '@angular/core';
 
-import { Question } from '../../models/question';
+import {
+  McQuestion,
+  Question,
+  SpeedclickQuestion,
+  TextQuestion,
+} from '../../models/question';
 import { GameStateService } from '../../services/game-state.service';
 import { CelebrationTier, SoundService } from '../../services/sound.service';
+import { McTaskComponent } from '../mc-task/mc-task';
+import { SpeedclickTaskComponent } from '../speedclick-task/speedclick-task';
+import { TextTaskComponent } from '../text-task/text-task';
 
-type AnswerStatus = 'idle' | 'wrong' | 'correct';
+type AnswerStatus = 'idle' | 'correct';
 
 @Component({
   selector: 'app-task-dialog',
+  imports: [McTaskComponent, TextTaskComponent, SpeedclickTaskComponent],
   templateUrl: './task-dialog.html',
   styleUrl: './task-dialog.scss',
 })
@@ -28,9 +37,22 @@ export class TaskDialogComponent {
   private readonly sound = inject(SoundService);
   private readonly host = inject(ElementRef) as ElementRef<HTMLElement>;
 
-  readonly selected = signal<number | null>(null);
   readonly status = signal<AnswerStatus>('idle');
-  readonly letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  readonly mcQuestion = computed<McQuestion | null>(() => {
+    const question = this.question();
+    return question.type === 'mc' ? question : null;
+  });
+
+  readonly textQuestion = computed<TextQuestion | null>(() => {
+    const question = this.question();
+    return question.type === 'text' ? question : null;
+  });
+
+  readonly speedclickQuestion = computed<SpeedclickQuestion | null>(() => {
+    const question = this.question();
+    return question.type === 'speedclick' ? question : null;
+  });
 
   /** Rewards escalate towards Christmas: later doors celebrate harder. */
   readonly tier = computed<CelebrationTier>(() => {
@@ -56,24 +78,21 @@ export class TaskDialogComponent {
 
   constructor() {
     afterNextRender(() => {
-      const firstFocusable = this.host.nativeElement.querySelector<HTMLButtonElement>('button');
+      const firstFocusable = this.host.nativeElement.querySelector<HTMLElement>(
+        'button, input',
+      );
       firstFocusable?.focus();
     });
   }
 
-  choose(index: number): void {
+  onSolved(): void {
     if (this.status() === 'correct') {
       return;
     }
 
-    this.selected.set(index);
-    if (index === this.question().correctIndex) {
-      this.status.set('correct');
-      this.game.solve(this.question().day);
-      this.sound.playSuccess(this.tier());
-    } else {
-      this.status.set('wrong');
-    }
+    this.status.set('correct');
+    this.game.solve(this.question().day);
+    this.sound.playSuccess(this.tier());
   }
 
   close(): void {

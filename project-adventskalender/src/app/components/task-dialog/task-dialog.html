@@ -50,26 +50,15 @@
         Weiter zum nächsten Türchen
       </button>
     } @else {
-      <div class="task__options" role="group" aria-labelledby="task-title">
-        @for (option of question().options; track $index) {
-          <button
-            type="button"
-            class="option"
-            [class.option--wrong]="status() === 'wrong' && selected() === $index"
-            [attr.aria-pressed]="selected() === $index"
-            (click)="choose($index)"
-          >
-            <span class="option__letter" aria-hidden="true">{{ letters[$index] }}</span>
-            <span class="option__text">{{ option }}</span>
-          </button>
-        }
-      </div>
-
-      <p class="task__feedback" aria-live="polite">
-        @if (status() === 'wrong') {
-          Das war es noch nicht. Versuch es noch einmal!
-        }
-      </p>
+      @if (mcQuestion(); as question) {
+        <app-mc-task [question]="question" (solved)="onSolved()" />
+      }
+      @if (textQuestion(); as question) {
+        <app-text-task [question]="question" (solved)="onSolved()" />
+      }
+      @if (speedclickQuestion(); as question) {
+        <app-speedclick-task [question]="question" (solved)="onSolved()" />
+      }
     }
 
     <button type="button" class="task__close" (click)="close()" aria-label="Dialog schließen">

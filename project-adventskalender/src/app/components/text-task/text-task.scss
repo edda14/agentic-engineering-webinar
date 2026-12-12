@@ -1,0 +1,58 @@
+.text-task {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.text-task__label {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a6a34;
+}
+
+.text-task__row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.text-task__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(27, 43, 34, 0.2);
+  border-radius: 0.7rem;
+
+  &:focus {
+    border-color: var(--gold);
+  }
+}
+
+.text-task__submit {
+  padding: 0.75rem 1.2rem;
+  font-size: 0.95rem;
+  color: var(--cream);
+  background: var(--berry);
+  border: 1px solid rgba(214, 180, 120, 0.5);
+  border-radius: 0.7rem;
+
+  &:hover {
+    background: #8e3540;
+  }
+}
+
+.text-task__feedback {
+  min-height: 1.4rem;
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--berry);
+}
+
+@media (max-width: 480px) {
+  .text-task__row {
+    flex-direction: column;
+  }
+}
