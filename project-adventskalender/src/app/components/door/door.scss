@@ -63,6 +63,18 @@
   height: 1rem;
 }
 
+.door__hint {
+  margin-top: 0.15rem;
+  padding: 0.16rem 0.5rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6f5322;
+  background: rgba(214, 180, 120, 0.22);
+  border: 1px solid rgba(138, 106, 52, 0.45);
+  border-radius: 999px;
+}
+
 .door--large {
   border-radius: 1.1rem;
 
@@ -94,12 +106,20 @@
 }
 
 .door--current {
-  border-color: var(--gold);
+  transform: scale(1.035);
+  border: 2px solid var(--gold-bright);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.7) 0%, transparent 45%),
+    #fffaf0;
   box-shadow:
     0 0 0 1px rgba(214, 180, 120, 0.9),
-    0 0 28px rgba(238, 207, 142, 0.45),
-    0 14px 30px rgba(4, 12, 8, 0.35);
+    0 0 34px rgba(238, 207, 142, 0.55),
+    0 16px 34px rgba(4, 12, 8, 0.4);
   animation: door-glow 2.6s ease-in-out infinite;
+
+  &:hover:not(.door--locked):not(.door--solved) {
+    transform: scale(1.035) translateY(-2px);
+  }
 }
 
 .door--solved {

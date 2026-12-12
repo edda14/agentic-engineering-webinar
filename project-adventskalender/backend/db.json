@@ -3,7 +3,7 @@
     {
       "day": 1,
       "type": "mc",
-      "question": "Welche Pflanze küsst man sich traditionell unter ihr?",
+      "question": "Unter welcher Pflanze küsst man sich traditionell?",
       "options": ["Tanne", "Mistelzweig", "Stechpalme", "Efeu"],
       "correctIndex": 1,
       "reward": "Ein Kuss unter dem Mistelzweig – Türchen 1 ist geöffnet!"
@@ -48,7 +48,7 @@
     {
       "day": 6,
       "type": "mc",
-      "question": "Welches Gewürz gibt Lebkuchen seinen typischen Geschmack?",
+      "question": "Welches Gewürz gibt dem Lebkuchen seinen typischen Geschmack?",
       "options": ["Kümmel", "Kurkuma", "Zimt", "Koriander"],
       "correctIndex": 2,
       "reward": "Zimt und Zucker – der Duft von Weihnachten liegt in der Luft."
@@ -64,7 +64,7 @@
     {
       "day": 8,
       "type": "mc",
-      "question": "Welcher Baum ist der klassische Weihnachtsbaum?",
+      "question": "Welche Baumart ist der klassische Weihnachtsbaum?",
       "options": ["Birke", "Eiche", "Nordmanntanne", "Ahorn"],
       "correctIndex": 2,
       "reward": "Eine Nordmanntanne mit dichten Zweigen – festlich geschmückt!"
@@ -96,7 +96,7 @@
     {
       "day": 12,
       "type": "mc",
-      "question": "Welcher Film handelt von einem Jungen, der versehentlich allein zu Hause bleibt?",
+      "question": "Welcher Film handelt von einem Jungen, der versehentlich allein zu Hause zurückbleibt?",
       "options": [
         "Der Grinch",
         "Kevin – Allein zu Haus",
@@ -117,7 +117,7 @@
     {
       "day": 14,
       "type": "mc",
-      "question": "Mit welchem Gefährt bringt der Weihnachtsmann traditionell die Geschenke?",
+      "question": "Womit bringt der Weihnachtsmann traditionell die Geschenke?",
       "options": ["Kutsche", "Schiff", "Fahrrad", "Schlitten"],
       "correctIndex": 3,
       "reward": "Der Schlitten saust weiter – nur noch zehn Türchen bis zum Fest."
@@ -125,7 +125,7 @@
     {
       "day": 15,
       "type": "mc",
-      "question": "Welche Farbe hat der traditionelle Weihnachtsmannmantel?",
+      "question": "Welche Farbe hat der traditionelle Mantel des Weihnachtsmanns?",
       "options": ["Blau", "Grün", "Rot", "Braun"],
       "correctIndex": 2,
       "reward": "Rot wie die Glut im Kamin – Türchen 15 ist deins."
@@ -162,7 +162,7 @@
     {
       "day": 19,
       "type": "mc",
-      "question": "Welche Frucht gehört traditionell in den Weihnachtsstollen?",
+      "question": "Welche Zutat gehört traditionell in den Weihnachtsstollen?",
       "options": ["Erdbeeren", "Rosinen", "Melone", "Bananen"],
       "correctIndex": 1,
       "reward": "Rosinen, Zitronat, Marzipan – ein Stollen wie aus Omas Backstube."
@@ -194,7 +194,7 @@
     {
       "day": 23,
       "type": "mc",
-      "question": "Welches Tier zieht den Schlitten des Weihnachtsmanns?",
+      "question": "Welche Tiere ziehen den Schlitten des Weihnachtsmanns?",
       "options": ["Pferde", "Hunde", "Elche", "Rentiere"],
       "correctIndex": 3,
       "reward": "Rentiere mit Glöckchen – nur noch ein Türchen bis zum Finale."
@@ -202,7 +202,7 @@
     {
       "day": 24,
       "type": "mc",
-      "question": "Welcher Duft gehört typischerweise zu Weihnachten?",
+      "question": "Welcher Duft gehört typischerweise zur Weihnachtszeit?",
       "options": [
         "Lavendel und Rosmarin",
         "Orangenschalen und Zimt",

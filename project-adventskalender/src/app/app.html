@@ -12,6 +12,18 @@
     <p class="app__subtitle">
       {{ game.solvedCount() }} von 24 Türchen geöffnet
     </p>
+
+    <div
+      class="app__progress"
+      role="progressbar"
+      aria-label="Fortschritt im Adventskalender"
+      aria-valuemin="0"
+      aria-valuemax="24"
+      [attr.aria-valuenow]="game.solvedCount()"
+    >
+      <span class="app__progress-fill" [style.width.%]="(game.solvedCount() / 24) * 100"></span>
+    </div>
+
     <button
       type="button"
       class="app__reset"

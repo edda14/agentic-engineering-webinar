@@ -12,5 +12,9 @@
 - Falsche Antwort bleibt ohne Konsequenz für den Fortschritt; richtige Antwort zeigt eine kleine Belohnung.
 - Fortschritt bleibt nach dem Neuladen erhalten (localStorage).
 - Reset-Button setzt den Fortschritt zurück und behält die gemischte Anordnung.
+- Belohnungen eskalieren: ab Türchen 9 Konfetti im Dialog, ab Türchen 17 ein Vollbild-Konfettiregen; dazu ein weicher Erfolgs-Chime.
+- Fortschrittsbalken im Kopfbereich füllt sich animiert.
+- Das nächste spielbare Türchen hebt sich stärker ab (größerer Glow, „Jetzt öffnen“-Badge).
+- Fragen und Hinweise sprachlich überarbeitet.
 - Dezenter CSS-Schneefall im Vordergrund, festlich-warmes Karten-Design.
 - Aufgaben liegen in `backend/db.json` und werden über den json-server geladen.

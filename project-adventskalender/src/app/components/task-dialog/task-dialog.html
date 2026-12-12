@@ -10,7 +10,28 @@
     <h2 id="task-title" class="task__question">{{ question().question }}</h2>
 
     @if (status() === 'correct') {
-      <div class="reward" role="status">
+      @if (tier() !== 'small') {
+        <div class="celebration" [class.celebration--large]="tier() === 'large'" aria-hidden="true">
+          @for (piece of particles(); track $index) {
+            <span
+              class="celebration__piece"
+              [style.left.%]="piece.left"
+              [style.animation-delay.s]="piece.delay"
+              [style.animation-duration.s]="piece.duration"
+              [style.background]="piece.color"
+              [style.width.px]="piece.size"
+              [style.height.px]="piece.size"
+            ></span>
+          }
+        </div>
+      }
+
+      <div
+        class="reward"
+        [class.reward--medium]="tier() === 'medium'"
+        [class.reward--large]="tier() === 'large'"
+        role="status"
+      >
         <span class="reward__spark" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path
@@ -19,6 +40,9 @@
             />
           </svg>
         </span>
+        @if (tier() === 'large') {
+          <p class="reward__cheer">Türchen {{ question().day }} geschafft!</p>
+        }
         <p class="reward__text">{{ question().reward }}</p>
       </div>
 
