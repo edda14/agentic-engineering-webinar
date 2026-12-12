@@ -1,0 +1,63 @@
+<div class="backdrop" (click)="close()" (keydown.escape)="close()">
+  <section
+    class="task"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="task-title"
+    (click)="$event.stopPropagation()"
+  >
+    <p class="task__day">Türchen {{ question().day }}</p>
+    <h2 id="task-title" class="task__question">{{ question().question }}</h2>
+
+    @if (status() === 'correct') {
+      <div class="reward" role="status">
+        <span class="reward__spark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 2.2l1.9 6.2 6.3.1-5 3.7 1.8 6.1L12 14.6l-5 3.7 1.8-6.1-5-3.7 6.3-.1z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <p class="reward__text">{{ question().reward }}</p>
+      </div>
+
+      <button type="button" class="task__continue" (click)="close()">
+        Weiter zum nächsten Türchen
+      </button>
+    } @else {
+      <div class="task__options" role="group" aria-labelledby="task-title">
+        @for (option of question().options; track $index) {
+          <button
+            type="button"
+            class="option"
+            [class.option--wrong]="status() === 'wrong' && selected() === $index"
+            [attr.aria-pressed]="selected() === $index"
+            (click)="choose($index)"
+          >
+            <span class="option__letter" aria-hidden="true">{{ letters[$index] }}</span>
+            <span class="option__text">{{ option }}</span>
+          </button>
+        }
+      </div>
+
+      <p class="task__feedback" aria-live="polite">
+        @if (status() === 'wrong') {
+          Das war es noch nicht. Versuch es noch einmal!
+        }
+      </p>
+    }
+
+    <button type="button" class="task__close" (click)="close()" aria-label="Dialog schließen">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M6 6l12 12M18 6L6 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </section>
+</div>

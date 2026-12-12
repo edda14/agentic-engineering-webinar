@@ -1,0 +1,54 @@
+<div class="snow" aria-hidden="true">
+  @for (flake of snowflakes; track flake) {
+    <span class="snow__flake" [style.left.%]="(flake * 37) % 100" [style.animation-delay.s]="(flake % 8) * -0.9"
+      [style.animation-duration.s]="9 + (flake % 5) * 2"></span>
+  }
+</div>
+
+<div class="app">
+  <header class="app__header">
+    <p class="app__eyebrow">24 Türchen · 24 Überraschungen</p>
+    <h1 class="app__title">Weihnachtskalender</h1>
+    <p class="app__subtitle">
+      {{ game.solvedCount() }} von 24 Türchen geöffnet
+    </p>
+    <button
+      type="button"
+      class="app__reset"
+      [disabled]="game.solvedCount() === 0"
+      (click)="confirmReset.set(true)"
+    >
+      Fortschritt zurücksetzen
+    </button>
+  </header>
+
+  <main class="app__main">
+    <app-calendar />
+  </main>
+</div>
+
+@if (confirmReset()) {
+  <div class="confirm-backdrop" (click)="confirmReset.set(false)">
+    <div
+      class="confirm"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-text"
+      (click)="$event.stopPropagation()"
+    >
+      <h2 id="confirm-title">Fortschritt zurücksetzen?</h2>
+      <p id="confirm-text">
+        Alle gelösten Türchen werden wieder verriegelt. Die Anordnung der Türchen bleibt erhalten.
+      </p>
+      <div class="confirm__actions">
+        <button type="button" class="confirm__cancel" (click)="confirmReset.set(false)" autofocus>
+          Abbrechen
+        </button>
+        <button type="button" class="confirm__ok" (click)="resetProgress()">
+          Zurücksetzen
+        </button>
+      </div>
+    </div>
+  </div>
+}
