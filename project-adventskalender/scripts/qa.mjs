@@ -113,6 +113,8 @@ export default async function run(page, ui) {
   const finale = page.locator('.finale');
   if (await finale.count()) {
     await finale.waitFor({ state: 'visible', timeout: 5000 });
+    // Let the 600ms fade-in finish before the screenshot.
+    await page.waitForTimeout(900);
     result.finaleTitle = await page.locator('#finale-title').innerText();
     result.finaleTree = await page.locator('.finale__tree').count();
   } else {
