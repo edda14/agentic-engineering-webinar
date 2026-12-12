@@ -6,6 +6,12 @@
     <button type="button" (click)="questions.load()">Erneut laden</button>
   </div>
 } @else {
+  @if (game.calendarClosed()) {
+    <p class="status" role="status">
+      Der Kalender öffnet am 1. Dezember – bis dahin bleiben alle Türchen verriegelt.
+    </p>
+  }
+
   <div class="grid" role="list" aria-label="Adventskalender mit 24 Türchen">
     @for (door of game.doors(); track door.slotIndex) {
       <div

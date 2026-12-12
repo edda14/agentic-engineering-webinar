@@ -1,0 +1,223 @@
+:host {
+  display: contents;
+}
+
+.finale {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(243, 223, 174, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at 50% 100%, #1d4a36 0%, transparent 60%),
+    linear-gradient(180deg, #081810 0%, #0c241a 100%);
+  animation: finale-fade 600ms ease-out;
+}
+
+.finale__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.finale__star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(243, 223, 174, 0.9);
+  animation: star-twinkle 3.2s ease-in-out infinite;
+}
+
+.finale__bauble {
+  position: absolute;
+  top: -6vh;
+  border-radius: 50%;
+  box-shadow:
+    inset -3px -3px 6px rgba(0, 0, 0, 0.35),
+    0 0 14px rgba(243, 223, 174, 0.35);
+  animation-name: bauble-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.finale__tree {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(520px, 92vw);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 28px rgba(243, 223, 174, 0.18));
+}
+
+.finale__layer {
+  fill: #1c4a35;
+  stroke: rgba(214, 180, 120, 0.35);
+  stroke-width: 1.5;
+  animation: layer-glow 6s ease-in-out infinite;
+}
+
+.finale__layer:nth-of-type(2) {
+  animation-delay: 0.6s;
+}
+
+.finale__layer:nth-of-type(3) {
+  animation-delay: 1.2s;
+}
+
+.finale__trunk {
+  fill: #6b4a24;
+}
+
+.finale__halo {
+  fill: rgba(243, 223, 174, 0.16);
+  animation: halo-pulse 4s ease-in-out infinite;
+}
+
+.finale__star-shape {
+  fill: var(--gold-bright);
+  filter: drop-shadow(0 0 18px rgba(243, 223, 174, 0.95));
+}
+
+.finale__lights circle {
+  fill: var(--gold-bright);
+  animation: light-pulse 2.4s ease-in-out infinite;
+}
+
+.finale__lights circle:nth-child(2n) {
+  animation-delay: 0.8s;
+}
+
+.finale__lights circle:nth-child(3n) {
+  animation-delay: 1.4s;
+}
+
+.finale__ornaments circle {
+  stroke: rgba(243, 223, 174, 0.5);
+  stroke-width: 1;
+}
+
+.finale__content {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+  margin-bottom: min(38vh, 320px);
+  text-align: center;
+  text-shadow: 0 2px 24px rgba(4, 12, 8, 0.9);
+}
+
+.finale__eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.finale__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  color: var(--gold-bright);
+}
+
+.finale__text {
+  margin: 1rem auto 1.6rem;
+  max-width: 30rem;
+  line-height: 1.65;
+  color: rgba(247, 241, 229, 0.85);
+}
+
+.finale__close {
+  padding: 0.75rem 1.4rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--gold-bright);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(4, 12, 8, 0.45);
+
+  &:hover {
+    background: #fff0c4;
+  }
+}
+
+@keyframes finale-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bauble-fall {
+  from {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(5vw, 112vh, 0) rotate(320deg);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes light-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes layer-glow {
+  0%,
+  100% {
+    stroke-opacity: 0.35;
+  }
+  50% {
+    stroke-opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale,
+  .finale__star,
+  .finale__bauble,
+  .finale__layer,
+  .finale__halo,
+  .finale__lights circle {
+    animation: none;
+  }
+
+  .finale__bauble {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .finale__content {
+    margin-bottom: 44vh;
+  }
+}
