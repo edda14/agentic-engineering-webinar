@@ -55,6 +55,8 @@ export default async function run(page, ui) {
 
   await page.locator('.task__continue').click();
   result.progressAfter = await page.locator('.app__subtitle').innerText();
+  // Let the 600ms progress transition settle before measuring.
+  await page.waitForTimeout(700);
   result.progressBarWidth = await page
     .locator('.app__progress-fill')
     .evaluate((element) => getComputedStyle(element).width);
