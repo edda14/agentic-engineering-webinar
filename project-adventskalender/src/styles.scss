@@ -1,0 +1,71 @@
+:root {
+  --bg-deep: #0c1f16;
+  --bg-mid: #133326;
+  --bg-glow: #1c4735;
+  --gold: #d6b478;
+  --gold-soft: #eddbb5;
+  --gold-bright: #f3dfae;
+  --cream: #f7f1e5;
+  --cream-deep: #eee4d2;
+  --ink: #1b2b22;
+  --ink-soft: #4b5c51;
+  --berry: #7d2b35;
+  --berry-soft: #a4505a;
+  --focus: #ffd57a;
+  --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% -20%, var(--bg-glow) 0%, transparent 60%),
+    radial-gradient(circle at 100% 100%, #224f3b 0%, transparent 45%),
+    linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 0.35rem;
+  /* Dark halo keeps the gold ring visible on both cream cards and the dark backdrop. */
+  box-shadow: 0 0 0 2px rgba(12, 31, 22, 0.9);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
