@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 /**
  * Browser-QA for the advent calendar.
  *
@@ -37,6 +39,11 @@ export default async function run(page, ui) {
   // Wrong answer first: feedback appears, no reward yet.
   const wrongIndex = (question.correctIndex + 1) % question.options.length;
   await page.locator('app-task-dialog .option').nth(wrongIndex).click();
+  await page.waitForFunction(
+    () => (document.querySelector('.task__feedback')?.textContent ?? '').trim().length > 0,
+    undefined,
+    { timeout: 5000 },
+  );
   result.wrongFeedback = (await page.locator('.task__feedback').innerText()).trim();
   result.rewardAfterWrong = await page.locator('.reward').count();
 
@@ -56,8 +63,9 @@ export default async function run(page, ui) {
   await page.waitForSelector('app-door button');
   result.progressAfterReload = await page.locator('.app__subtitle').innerText();
 
-  await page.screenshot({ path: 'qa-screenshot.png', fullPage: true });
-  result.screenshot = 'qa-screenshot.png';
+  const screenshotPath = fileURLToPath(new URL('../qa-screenshot.png', import.meta.url));
+  await page.screenshot({ path: screenshotPath, fullPage: true });
+  result.screenshot = screenshotPath;
 
   return result;
 }
