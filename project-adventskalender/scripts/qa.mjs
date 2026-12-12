@@ -82,22 +82,27 @@ export default async function run(page, ui) {
     await current.click();
     await page.waitForSelector('.task', { state: 'visible' });
 
-    if (question.type === 'mc') {
-      await page.locator('.task .option').nth(question.correctIndex).click();
-    } else if (question.type === 'text') {
-      await page.locator('.text-task__input').fill(question.answer);
-      await page.locator('.text-task__submit').click();
-    } else {
-      for (const item of question.items) {
-        await page
-          .locator('.speedclick__item', { hasText: new RegExp(`^${escapeRegExp(item)}$`) })
-          .click();
+    try {
+      if (question.type === 'mc') {
+        await page.locator('.task .option').nth(question.correctIndex).click();
+      } else if (question.type === 'text') {
+        await page.locator('.text-task__input').fill(question.answer);
+        await page.locator('.text-task__submit').click();
+      } else {
+        for (const item of question.items) {
+          await page
+            .locator('.speedclick__item', { hasText: new RegExp(`^${escapeRegExp(item)}$`) })
+            .click();
+        }
       }
-    }
 
-    await page.waitForSelector('.reward', { state: 'visible', timeout: 10000 });
-    await page.locator('.task__continue').click();
-    await page.waitForSelector('.task', { state: 'detached', timeout: 10000 });
+      await page.waitForSelector('.reward', { state: 'visible', timeout: 10000 });
+      await page.locator('.task__continue').click({ timeout: 10000 });
+      await page.waitForSelector('.task', { state: 'detached', timeout: 10000 });
+    } catch (error) {
+      result.playError = `Türchen ${day} (${question.type}): ${error.message}`;
+      break;
+    }
     played++;
   }
 

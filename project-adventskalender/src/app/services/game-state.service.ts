@@ -68,6 +68,9 @@ export class GameStateService {
     () => DATE_LOCK_ENABLED && !isCalendarOpen(new Date()),
   );
 
+  /** Whether a task dialog is open, so the finale waits until it is closed. */
+  readonly dialogOpen = signal(false);
+
   /** Whether the finale overlay still needs to be shown. */
   readonly showFinale = computed(() => this.allSolved() && !this.finaleSeen());
 

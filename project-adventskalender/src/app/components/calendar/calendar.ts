@@ -22,10 +22,12 @@ export class CalendarComponent {
   });
 
   openDoor(day: number): void {
+    this.game.dialogOpen.set(true);
     this.activeDay.set(day);
   }
 
   closeDialog(): void {
     this.activeDay.set(null);
+    this.game.dialogOpen.set(false);
   }
 }

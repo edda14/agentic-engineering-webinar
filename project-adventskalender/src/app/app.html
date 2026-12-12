@@ -102,6 +102,6 @@
   </div>
 }
 
-@if (game.showFinale()) {
+@if (game.showFinale() && !game.dialogOpen()) {
   <app-finale />
 }
